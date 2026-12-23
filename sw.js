@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='toyota-deal-budget-pro-v9.2.0';
-const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png','./v9-core.js','./v9-ui.js','./rates-db.js','./v91-ui.js'];
+const CACHE='toyota-deal-budget-pro-v9.2.1';
+const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png','./v9-core.js','./v9-ui.js?v=9.2.1','./rates-db.js','./v91-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('toyota-deal-budget-pro-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
